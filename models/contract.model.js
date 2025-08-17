@@ -47,11 +47,8 @@ const ContractValidator = joi.object({
   customer_id: joi.string().required(),
   total_price: joi.number().min(1).required(),
   remaining_amount: joi.number().forbidden(),
-  order_status: joi
-    .string()
-    .validate("pending_payment", "cancelled", "closed")
-    .forbidden(),
-  first_payment: joi.number().min(1).required(),
+  order_status: joi.forbidden(),
+    first_payment: joi.number().min(1).required(),
   product_id: joi.string().required(),
   percent_month_id: joi.string().required(),
 });
