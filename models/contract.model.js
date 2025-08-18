@@ -33,6 +33,9 @@ const ContractSchema = new mongoose.Schema(
       ref: "percent_month",
       required: true,
     },
+    next_payment: {
+      type: Date,
+    },
   },
   {
     timestamps: {
@@ -51,6 +54,7 @@ const ContractValidator = joi.object({
   total_price: joi.forbidden(),
   remaining_amount: joi.forbidden(),
   order_status: joi.forbidden(),
+  next_payment: joi.forbidden(),
 });
 
 module.exports = { Contract, ContractValidator };

@@ -21,18 +21,28 @@ const Postcontract = async (req, res) => {
     if (!percent_month)
       return res.status(400).json({ message: "Rate not found" });
 
-    const total_price = prod.price + (prod.price * percent_month.percent) / 100;
-    if (first_payment < (total_price / 100) * process.env.MIN_PERCENT)
+    if (first_payment < (prod.price / 100) * process.env.MIN_PERCENT)
       return res.status(400).json({
-        message: `the first payment must be at least ${process.env.MIN_PERCENT}% of the total price: ${total_price / 100 * process.env.MIN_PERCENT}`,
+        message: `the first payment must be at least ${
+          process.env.MIN_PERCENT
+        }% of the total price: ${(prod.price / 100) * process.env.MIN_PERCENT}`,
       });
+
+    const next_payment = new Date();
+    next_payment.setMonth(next_payment.getMonth() + 1);
+
+    const prodpricegg = prod.price - first_payment;
+    const total_price =
+      prodpricegg + (prodpricegg * percent_month.percent) / 100;
+
     const newContract = new Contract({
       customer_id,
       product_id,
       percent_month_id,
       first_payment,
       total_price,
-      remaining_amount: total_price - first_payment,
+      remaining_amount: total_price,
+      next_payment,
     });
     await newContract.save();
     res.status(201).send(newContract);

@@ -7,6 +7,7 @@ const {
   Postproduct,
   Patchproduct,
   Deleteproduct,
+  GetById,
 } = require("../controllers/product.controller");
 const IsValid = require("../middlewares/validate.middleware");
 const { productValidator } = require("../models/product.model");
@@ -17,6 +18,7 @@ ProductRouter.get("/", Getproducts);
 ProductRouter.post("/", IsValid(productValidator), Postproduct);
 ProductRouter.patch("/:id", IsValid(productValidator), Patchproduct);
 ProductRouter.delete("/:id", Deleteproduct);
+ProductRouter.get("/:id", GetById);
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {

@@ -19,6 +19,19 @@ const Getproducts = async (req, res) => {
   }
 };
 
+const GetById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const prod = await Product.findById(id)
+      .populate("brand_id", "name -_id")
+      .populate("category_id", "name -_id");
+
+    res.json(prod);
+  } catch (e) {
+    res.status(400).json({ message: e.message });
+  }
+};
+
 const Postproduct = async (req, res) => {
   const data = req.body;
 
@@ -59,4 +72,10 @@ const Deleteproduct = async (req, res) => {
   }
 };
 
-module.exports = { Getproducts, Postproduct, Patchproduct, Deleteproduct };
+module.exports = {
+  Getproducts,
+  Postproduct,
+  Patchproduct,
+  Deleteproduct,
+  GetById,
+};
