@@ -45,12 +45,12 @@ const Contract = mongoose.model("contract", ContractSchema);
 
 const ContractValidator = joi.object({
   customer_id: joi.string().required(),
-  total_price: joi.number().min(1).required(),
-  remaining_amount: joi.number().forbidden(),
-  order_status: joi.forbidden(),
-    first_payment: joi.number().min(1).required(),
   product_id: joi.string().required(),
   percent_month_id: joi.string().required(),
+  first_payment: joi.number().min(1).required(),
+  total_price: joi.forbidden(),
+  remaining_amount: joi.forbidden(),
+  order_status: joi.forbidden(),
 });
 
 module.exports = { Contract, ContractValidator };

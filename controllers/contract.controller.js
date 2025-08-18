@@ -24,7 +24,7 @@ const Postcontract = async (req, res) => {
     const total_price = prod.price + (prod.price * percent_month.percent) / 100;
     if (first_payment < (total_price / 100) * process.env.MIN_PERCENT)
       return res.status(400).json({
-        message: `the first payment must be at least ${process.env.MIN_PERCENT}%`,
+        message: `the first payment must be at least ${process.env.MIN_PERCENT}% of the total price: ${total_price / 100 * process.env.MIN_PERCENT}`,
       });
     const newContract = new Contract({
       customer_id,
